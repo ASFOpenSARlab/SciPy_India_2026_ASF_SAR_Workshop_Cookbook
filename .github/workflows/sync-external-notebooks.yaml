@@ -2,12 +2,14 @@ name: sync-external-notebooks
 
 # Pulls the notebooks listed in cookbook_sources.yml from their upstream
 # repositories, with their images and an attribution cell, and updates myst.yml.
-# Changes are committed straight to main. The nightly-build workflow runs after
-# this one finishes, so every nightly build uses the freshly synced notebooks.
+# Because main only accepts changes through pull requests, the changes are pushed
+# to the bot/sync-external-notebooks branch and proposed in a single rolling pull
+# request, which is updated on each run. Synced notebooks reach main (and the
+# nightly build) once that pull request is merged.
 
 on:
   schedule:
-    - cron: "0 0 * * *" # Daily at 00:00 UTC; nightly-build follows when this finishes
+    - cron: "0 0 * * *" # Daily at 00:00 UTC
   workflow_dispatch:
   push:
     branches:
@@ -19,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: sync-external-notebooks
@@ -27,6 +30,8 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    env:
+      SYNC_BRANCH: bot/sync-external-notebooks
     steps:
       - uses: actions/checkout@v5
 
@@ -39,22 +44,42 @@ jobs:
 
       - name: Pull notebooks from upstream
         id: sync
-        # If one source fails, still commit the others; the last step reports the failure.
+        # If one source fails, still propose the others; the last step reports the failure.
         continue-on-error: true
         run: python .github/scripts/sync_external_notebooks.py
 
-      - name: Commit changes
+      - name: Commit changes and open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add -A external myst.yml
           if git diff --cached --quiet; then
             echo "Notebooks are already up to date."
+            # If upstream changes were reverted, a leftover sync PR is now stale; close it.
+            if [ "$(gh pr view "$SYNC_BRANCH" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+              gh pr close "$SYNC_BRANCH" --delete-branch \
+                --comment "main already matches upstream; closing."
+            fi
             exit 0
           fi
+
           changed=$(git diff --cached --name-only -- 'external/*.ipynb' | sed 's/^/- /')
+          body="${changed:-Images or table of contents only.}"
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Sync external notebooks from upstream" -m "${changed:-Images or table of contents only.}"
-          git push
+          git switch -C "$SYNC_BRANCH"
+          git commit -m "Sync external notebooks from upstream" -m "$body"
+          git push --force origin "$SYNC_BRANCH"
+
+          if [ "$(gh pr view "$SYNC_BRANCH" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr edit "$SYNC_BRANCH" --body "$body"
+            echo "Updated the existing pull request."
+          else
+            gh pr create --base main --head "$SYNC_BRANCH" \
+              --title "Sync external notebooks from upstream" \
+              --body "$body"
+          fi
 
       - name: Report sources that failed to sync
         if: steps.sync.outcome == 'failure'
