@@ -73,7 +73,7 @@ We will run the workshop notebooks in OpenSARLab, ASF's cloud-platform for runni
 
 
 
-### Step 2a. Clone this cookbook repository
+### Step 2b. Clone this cookbook repository
 
 1. Run the following command in the terminal:
 
@@ -81,7 +81,7 @@ We will run the workshop notebooks in OpenSARLab, ASF's cloud-platform for runni
     git clone https://github.com/ASFOpenSARlab/SciPy_India_2026_ASF_SAR_Workshop_Cookbook.git
    ```
 
-### Step 2b. Build the required software environment
+### Step 2c. Build the required software environment
 
 
 Set Up the Software Environment to Run the Notebooks
