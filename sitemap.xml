@@ -20,6 +20,9 @@
     <loc>http://pre.render/notebook-template</loc>
   </url>
   <url>
+    <loc>http://pre.render/gcov-intro</loc>
+  </url>
+  <url>
     <loc>http://pre.render/search-stream-nisar-asf-search</loc>
   </url>
 </urlset>
