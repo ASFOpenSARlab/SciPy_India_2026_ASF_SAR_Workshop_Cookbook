@@ -47,31 +47,53 @@ A 4.75-hour-long beginner workshop in two sessions. Each session is roughly 40% 
 | 4:05-4:30  | 2.5 Notebook: MintPy InSAR time series with GUNW data          | Hands-on   | Alex Lewandowski | 25 min   | 
 | 4:30-4:45  | Wrap-up, resources, feedback                                   | Discussion |                  | 15 min   |
 
+<hr>
 
-### Workshop Cookbook Contributors
+## Pre-Workshop Setup
 
-<a href="https://github.com/ASFOpenSARlab/SciPy_India_2026_ASF_SAR_Workshop_Cookbook/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=ASFOpenSARlab/SciPy_India_2026_ASF_SAR_Workshop_Cookbook" />
-</a>
+**Please complete the following tasks prior to the workshop.**
+
+## Step 1. Prepare to Work with ASF-distributed Data in OpenSARLab 
+
+We will run the workshop notebooks in OpenSARLab, ASF's cloud-platform for running SAR Jupyter Notebook workflows. The notebooks access data from ASF, which requires an Earthdata Login account on which you have accepted ASF's data end-user-license-agreement (EULA).
+
+> [!IMPORTANT]
+> **Please follow the instructions in [these slides](https://docs.google.com/presentation/d/1ofwLbIwLfpytbON18XB9LScr1rj57moOesO4GcDFhDs/edit?usp=sharing) to:**
+> - Apply for OpenSARLab access
+> - Create an Earthdata Login account and accept the ASF data access EULA
+
+## Step 2. Prepare to Run the Workshop Notebooks in OpenSARLab
+
+### Step 2a. Start an OpenSARLab server and open a terminal
+
+1. After completing Step 1 and gaining access to OpenSARLab, log in and start a server.
+1. Click the terminal button in a Launcher tab
+
+![](assets/OSL_terminal.png)
 
 
-## Set Up the Software Environment to Run the Notebooks
 
-### Running in a JupyterHub, such as OpenSARLab
+### Step 2a. Clone this cookbook repository
 
-If you are working in a Jupyter Hub that allows you to build Pixi environments, such as [OpenSARLab](https://opensarlab-docs.asf.alaska.edu/user-guides/opensarlab/), use the following steps to run the notebooks in this cookbook.
-
-1. Clone the repository:
+1. Run the following command in the terminal:
 
    ```bash
     git clone https://github.com/ASFOpenSARlab/SciPy_India_2026_ASF_SAR_Workshop_Cookbook.git
    ```
 
-1. Run the `notebooks/software_environment.ipynb` notebook.
+### Step 2b. Build the required software environment
 
-### Running on Your Own Machine
 
-If you are interested in running this material locally on your computer, follow this workflow:
+Set Up the Software Environment to Run the Notebooks
+
+
+1. Run the `SciPy_India_2026_ASF_SAR_Workshop_Cookbook/notebooks/software_environment.ipynb` notebook.
+
+<hr>
+
+## Running on Your Own Machine
+
+If you are interested in running this material locally on your computer, complete the following steps:
 
 1. [Install the Pixi package manager](https://pixi.prefix.dev/latest/installation/) (only if not already installed)
 
@@ -90,3 +112,9 @@ If you are interested in running this material locally on your computer, follow 
     ```bash
     pix run lab
     ```
+
+### Workshop Cookbook Contributors
+
+<a href="https://github.com/ASFOpenSARlab/SciPy_India_2026_ASF_SAR_Workshop_Cookbook/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=ASFOpenSARlab/SciPy_India_2026_ASF_SAR_Workshop_Cookbook" />
+</a>
