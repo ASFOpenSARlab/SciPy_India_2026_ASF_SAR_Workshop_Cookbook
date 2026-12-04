@@ -19,9 +19,20 @@ project:
       - file: notebooks/1.1_SAR_fundamentals.md       
     - title: "Session II: Intro to NISAR"
       children:
-        - file: GCOV_intro.md
-        - file: external/ASFOpenSARlab/NISAR_Cookbook/notebooks/search_stream_NISAR_asf_search.ipynb
-        - file: external/ASFOpenSARlab/NISAR_Cookbook/notebooks/NISAR_GCOV_Time_Series_Example.ipynb
+        - title: NISAR Data Access
+          children:
+            - file: external/ASFOpenSARlab/NISAR_Cookbook/notebooks/search_stream_NISAR_asf_search.ipynb
+            - url: https://asfopensarlab.github.io/NISAR_Cookbook/search-nisar-gcov-earthaccess/
+              title: "Download, and Stream NISAR GCOV Data with earthaccess"
+            - url: https://nisar-docs.asf.alaska.edu/access-overview/
+              title: "NISAR Data User Guide: Accessing NISAR Data"
+        - title: NISAR GCOV
+          children:
+            - file: GCOV_intro.md
+            - file: external/ASFOpenSARlab/NISAR_Cookbook/notebooks/NISAR_GCOV_Time_Series_Example.ipynb
+        - title: NISAR InSAR
+          children:
+            - file: notebooks/sbas_gunw.md
     - title: Resources
       children:
         - url: https://nisar-docs.asf.alaska.edu/
