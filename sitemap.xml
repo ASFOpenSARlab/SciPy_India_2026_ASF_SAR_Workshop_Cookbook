@@ -14,13 +14,16 @@
     <loc>http://pre.render/sar-fundamentals</loc>
   </url>
   <url>
-    <loc>http://pre.render/gcov-intro</loc>
-  </url>
-  <url>
     <loc>http://pre.render/search-stream-nisar-asf-search</loc>
   </url>
   <url>
+    <loc>http://pre.render/gcov-intro</loc>
+  </url>
+  <url>
     <loc>http://pre.render/nisar-gcov-time-series-example</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/sbas-gunw</loc>
   </url>
   <url>
     <loc>http://pre.render/how-to-cite</loc>
