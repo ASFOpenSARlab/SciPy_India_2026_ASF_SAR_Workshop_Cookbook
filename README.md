@@ -137,7 +137,8 @@ The cookbook's software environment includes [jb-toc](https://pypi.org/project/j
 
 #### Run the notebooks
 
-There are executed copies of each notebook stored in the `executed_notebook_copies` directory. As you run the notebooks
+>[!TIP]
+> There are executed copies of each notebook stored in the `executed_notebook_copies` directory. During the workshop, it may be helpful to refer back to a copy of a notebook in its original state.
 
 
 
