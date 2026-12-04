@@ -1,34 +1,40 @@
 # See docs at: https://mystmd.org/guide/frontmatter
 version: 1
 project:
-  title: ASF Cookbook Template
+  title: SciPy India 2026; ASF SAR Workshop Cookbook
   github: https://github.com/ASFOpenSARlab/ASF_Cookbook_Template
   authors:
-    - name: ASF
+    - name: Alex Lewandowski
+    - name: Julia White
+    - name: Shubhab Sharma
   copyright: '2026'
   toc:
     - file: README.md
-    - title: Preamble
-      children:
-        - file: notebooks/how-to-cite.md
-    - title: Cookbook Set Up
+    - title: Cookbook Setup
       children:
         - file: notebooks/software_environment.ipynb
         - file: notebooks/set_up_Earthdata_Login.md
-    - title: Introduction
+    - title: "Session I: Intro to SAR and Sentinel-1"
       children:
-        - file: CONTRIBUTING.md
-        - file: notebooks/notebook-template.ipynb
-    - title: NISAR GCOV
+      - file: notebooks/1.1_SAR_fundamentals.md       
+    - title: "Session II: Intro to NISAR"
       children:
         - file: GCOV_intro.md
-
-    # >>> external notebooks: managed by .github/scripts/sync_external_notebooks.py
-    - title: "Imported Notebooks"
-      children:
         - file: external/ASFOpenSARlab/NISAR_Cookbook/notebooks/search_stream_NISAR_asf_search.ipynb
         - file: external/ASFOpenSARlab/NISAR_Cookbook/notebooks/NISAR_GCOV_Time_Series_Example.ipynb
-    # <<< external notebooks
+    - title: Resources
+      children:
+        - url: https://nisar-docs.asf.alaska.edu/
+          title: NISAR Data User Guide
+        - url: https://asfopensarlab.github.io/NISAR_Cookbook/
+          title: NISAR Cookbook
+        - url: https://github.com/NISAR-Science-Algorithms
+          title: NISAR Science Team Level-3 ATBDs
+        - url: https://ngf.earthscope.org/events/2026-technical-course-insar-processing-and-analysis-isce
+          title: 2026 Earthscope ISCE+ Technical Short Course
+        
+        
+        - file: notebooks/how-to-cite.md
 
 site:
   template: book-theme
