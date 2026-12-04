@@ -5,19 +5,13 @@
     <loc>http://pre.render</loc>
   </url>
   <url>
-    <loc>http://pre.render/how-to-cite</loc>
-  </url>
-  <url>
     <loc>http://pre.render/software-environment</loc>
   </url>
   <url>
     <loc>http://pre.render/set-up-earthdata-login</loc>
   </url>
   <url>
-    <loc>http://pre.render/contributing</loc>
-  </url>
-  <url>
-    <loc>http://pre.render/notebook-template</loc>
+    <loc>http://pre.render/sar-fundamentals</loc>
   </url>
   <url>
     <loc>http://pre.render/gcov-intro</loc>
@@ -27,5 +21,8 @@
   </url>
   <url>
     <loc>http://pre.render/nisar-gcov-time-series-example</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/how-to-cite</loc>
   </url>
 </urlset>

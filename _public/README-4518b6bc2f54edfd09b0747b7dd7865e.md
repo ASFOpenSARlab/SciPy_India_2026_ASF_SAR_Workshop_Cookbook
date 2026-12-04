@@ -113,6 +113,34 @@ If you are interested in running this material locally on your computer, complet
     pix run lab
     ```
 
+<hr> 
+
+### How to Use this Cookbook
+
+#### Option 1: View the [website](https://asfopensarlab.github.io/SciPy_India_2026_ASF_SAR_Workshop_Cookbook/)
+
+Explore the notebooks as a non-executable resource, useful for copying and pasting code snippets into your own notebooks and scripts. 
+
+#### Option 2: Clone the cookbook repo and run the notebooks in Jupyter Lab
+
+The steps for cloning the cookbook and setting up the software environment are described above, in previous sections.
+
+This cookbook imports notebooks and related files from other repositories. They are stored in the `external` directory of this repository. The notebooks are spread among various sub-directories of `external`. 
+
+**In JupyterLab, it is easiest to navigate the cookbook with its table of contents**
+
+The cookbook's software environment includes [jb-toc](https://pypi.org/project/jb-toc/), an extension that displays a Jupyter Book table of contents in JupyterLab.
+
+![](assets/jb_toc.png)
+
+*Open the `SciPy_India_2026_ASF_SAR_Workshop_Cookbook` directory and then click the JB tab on the left sidebar to navigate the cookbook with its table of contents*
+
+#### Run the notebooks
+
+There are executed copies of each notebook stored in the `executed_notebook_copies` directory. As you run the notebooks
+
+
+
 ### Workshop Cookbook Contributors
 
 <a href="https://github.com/ASFOpenSARlab/SciPy_India_2026_ASF_SAR_Workshop_Cookbook/graphs/contributors">
