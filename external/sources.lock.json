@@ -1,5 +1,14 @@
 {
   "notebooks": {
+    "external/ASFOpenSARlab/NISAR_Cookbook/notebooks/NISAR_GCOV_Time_Series_Example.ipynb": {
+      "commit": "ae14fd40b368173d36d7b09c88ea382269ba07dc",
+      "files": [
+        "external/ASFOpenSARlab/NISAR_Cookbook/assets/NISAR_L2_PR_GCOV_025_026_A_016_4005_DHDH_A_20260709T234739_20260709T234814_P05023_N_F_J_001.png",
+        "external/ASFOpenSARlab/NISAR_Cookbook/assets/edl_token.png",
+        "external/ASFOpenSARlab/NISAR_Cookbook/notebooks/NISAR_GCOV_Time_Series_Example.ipynb"
+      ],
+      "source": "https://github.com/ASFOpenSARlab/NISAR_Cookbook/blob/main/notebooks/NISAR_GCOV_Time_Series_Example.ipynb"
+    },
     "external/ASFOpenSARlab/NISAR_Cookbook/notebooks/search_stream_NISAR_asf_search.ipynb": {
       "commit": "18589d57e111d8f9ca30a8ffe107bf145c20b1bd",
       "files": [
