@@ -25,4 +25,7 @@
   <url>
     <loc>http://pre.render/search-stream-nisar-asf-search</loc>
   </url>
+  <url>
+    <loc>http://pre.render/nisar-gcov-time-series-example</loc>
+  </url>
 </urlset>
