@@ -46,6 +46,8 @@ project:
         
         
         - file: notebooks/how-to-cite.md
+    # >>> external notebooks: managed by .github/scripts/sync_external_notebooks.py
+    # <<< external notebooks
 
 site:
   template: book-theme
