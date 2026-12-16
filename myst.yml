@@ -32,7 +32,7 @@ project:
             - file: external/ASFOpenSARlab/NISAR_Cookbook/notebooks/NISAR_GCOV_Time_Series_Example.ipynb
         - title: NISAR InSAR
           children:
-            - file: notebooks/sbas_gunw.md
+            - file: notebooks/subset_GUNW_ISCE3.ipynb
     - title: Resources
       children:
         - url: https://nisar-docs.asf.alaska.edu/

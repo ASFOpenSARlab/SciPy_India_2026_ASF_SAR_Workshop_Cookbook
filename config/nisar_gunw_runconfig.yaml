@@ -1,0 +1,242 @@
+# Standard NISAR GUNW processing parameters for ISCE3's InSAR workflow
+#
+# This runconfig was created from 
+# NISAR_L2_PR_GUNW_036_113_D_079_037_4000_SH_20261125T011330_20261125T011405_20261207T011331_20261207T011405_P05036_N_F_J_001.rc.yaml
+# which generated from the template:
+# s3://nisar-static-repo/LSAR_PARAMETER_SET/05036/INSAR/NISAR_ParameterSet_INSAR_20000101_solid_earth_cpu_40_05_v0.1.yaml
+#
+# Values not listed here take ISCE3's defaults, as in the official run.
+#
+
+
+runconfig:
+    name: NISAR_INSAR_RUNCONFIG
+    groups:
+        pge_name_group:
+            pge_name: INSAR_L_PGE
+        input_file_group:
+            reference_rslc_file: 
+                UPDATE
+            secondary_rslc_file: 
+                UPDATE
+            qa_gunw_input_file: UPDATE
+        dynamic_ancillary_file_group:
+            dem_file: 
+                UPDATE
+            dem_file_description: UPDATE
+            water_mask_file: 
+                UPDATE
+            water_mask_file_description: UPDATE
+            orbit_files:
+                reference_orbit_file:
+                secondary_orbit_file:
+            troposphere_weather_model_files:
+        # ECMWF locations: reference: s3://nisar-ecmwf/preprocessed/20261125/A2A3/, secondary: s3://nisar-ecmwf/preprocessed/20261207/A2A3/
+                reference_troposphere_file: 
+                    UPDATE
+                secondary_troposphere_file: 
+                    UPDATE
+            tec_file: 
+                UPDATE
+        primary_executable:
+            product_type: GUNW
+            product_version:
+                rifg_version:
+                roff_version:
+                runw_version:
+                goff_version:
+                gunw_version:
+            product_doi:
+                rifg_doi:
+                roff_doi:
+                runw_doi:
+                goff_doi:
+                gunw_doi:
+            processing_type: OD
+            product_accuracy: N
+            urgent_request_id:
+            processing_center:
+            static_layers_data_access: 
+            partial_granule_id: 
+        product_path_group:
+            product_path: UPDATE
+            scratch_path: UPDATE
+            sas_output_file: UPDATE
+            product_counter: 1
+            qa_output_dir: UPDATE
+        debug_level_group:
+            debug_switch: false
+        processing:
+      #s3://nisar-static-repo/LSAR_PARAMETER_SET/05036/INSAR/NISAR_ParameterSet_INSAR_20000101_solid_earth_cpu_40_05_v0.1.yaml was used to generate this runconfig.
+      #s3://nisar-static-repo/PRODUCT_VERSION/NISAR_ProductVersion_20261116_v1.0.31.yaml is the location of the product version file.
+            input_subset:
+                list_of_frequencies:
+                    A: [HH]
+            dem_download:
+                source:
+                top_left:
+                    x:
+                    y:
+                bottom_right:
+                    x:
+                    y:
+            geocode:
+                output_epsg: UPDATE
+                top_left:
+                    y_abs: UPDATE
+                    x_abs: UPDATE
+                bottom_right:
+                    y_abs: UPDATE
+                    x_abs: UPDATE
+                output_posting:
+                    A:
+                        x_posting: 80
+                        y_posting: 80
+                wrapped_interferogram:
+                    interp_method: BILINEAR
+                    output_posting:
+                        A:
+                            x_posting: 20
+                            y_posting: 20
+            radar_grid_cubes:
+                output_epsg: UPDATE
+                output_posting:
+                    x_posting:
+                    y_posting:
+                top_left:
+                    y_abs:
+                    x_abs:
+                bottom_right:
+                    y_abs:
+                    x_abs:
+            troposphere_delay:
+                enabled: false
+                package: raider
+                weather_model_type: HRES
+                delay_direction: line_of_sight_mapping
+                enable_wet_product: false
+                enable_hydrostatic_product: false
+                enable_comb_product: false
+            ionosphere_phase_correction:
+                enabled: true
+                lines_per_block: 8000
+                spectral_diversity: main_diff_ms_band
+                dispersive_filter:
+                    filter_mask_type:
+                    - coherence
+                    - subswath_mask
+                    filter_coherence_threshold: 0.2
+                    kernel_range: 14
+                    kernel_azimuth: 110
+                    sigma_range: 4
+                    sigma_azimuth: 37
+                    filling_guide_median_size: 3
+                    filling_outlier_threshold: 3.5
+                    filling_outlier_min_scale: 0.0
+                    filling_outlier_mad_scale_factor: 1.4826
+                qfsp_correction:
+                    enabled: true
+                    background_order: 2
+                    template_smooth_win: 3
+                    inner_shrink: 2
+                    outer_feather: 10
+                    background_crit_value: 5.0
+                    background_max_iterations: 50
+                    background_max_samples: 20000
+                    background_minimum_quality: 0.05
+                    debug_flag: false
+            dense_offsets:
+                enabled: true
+                window_range: 64
+                window_azimuth: 96
+                half_search_range: 32
+                half_search_azimuth: 32
+                skip_range: 75
+                skip_azimuth: 75
+                correlation_surface_oversampling_factor: 16
+                deramping_method: complex
+            offsets_product:
+                enabled: false
+            rubbersheet:
+                enabled: true
+                threshold: 3
+                interpolation_method: idw
+                subswath_mask_apply_enabled: true
+                mask_refine_min_neighbors: 0
+                azimuth_offset_filter:
+                    offsets_filter: mean
+                    kernel_size: 31
+                fill_smoothed:
+                    iterations: 15
+                    kernel_size: 13
+                idw_interpolation:
+                    power: 2
+                    number: 100
+                    radius: 200
+                polyfitting:
+                    enabled: false
+                    degree: 2
+                    critical_value: 0.1
+                    samples_along_range: 200
+                    samples_along_azimuth: 200
+            fine_resample:
+                enabled: true
+            crossmul:
+                range_looks: 5
+                azimuth_looks: 6
+            phase_unwrap:
+                range_looks: 13
+                azimuth_looks: 16
+                preprocess_wrapped_phase:
+                    enabled: true
+                    mask:
+                        mask_type:
+                        - subswath_mask
+                algorithm: snaphu
+                snaphu:
+                    min_conncomp_frac: 0.0001
+                bridge:
+                    enabled: true
+            tec_correction:
+                ignore_invalid_topside_tec: true
+                polyfit_tec_profile: true
+                num_sigma: 1.5
+        worker:
+            internet_access: false
+            gpu_enabled: false
+            intermediate_files_removal_enabled: true
+        logging:
+            path: scratch/insar.log
+            write_mode: w
+        qa:
+            rifg:
+                qa_reports:
+                    browse:
+                        output_browse_latlon: true
+                    correlation_surface_peak:
+                        near_zero_threshold: -1
+                        zero_is_invalid: false
+            runw:
+                qa_reports:
+                    browse:
+                        output_browse_latlon: true
+                        rewrap: 2
+                    correlation_surface_peak:
+                        near_zero_threshold: -1
+                        zero_is_invalid: false
+            gunw:
+                qa_reports:
+                    browse:
+                        output_browse_latlon: true
+                        rewrap: 2
+                    correlation_surface_peak:
+                        near_zero_threshold: -1
+                        zero_is_invalid: false
+            roff:
+                qa_reports:
+                    browse:
+                        output_browse_latlon: true
+            goff:
+                qa_reports:
+                    browse:
+                        output_browse_latlon: true
