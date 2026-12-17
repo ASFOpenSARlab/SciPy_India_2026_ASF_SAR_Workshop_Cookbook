@@ -26,17 +26,19 @@ project:
       children:
         - title: NISAR Data Access
           children:
-            - file: external/ASFOpenSARlab/NISAR_Cookbook/notebooks/search_stream_NISAR_asf_search.ipynb
+            - file: notebooks/search_stream_NISAR_asf_search.ipynb
             - url: https://asfopensarlab.github.io/NISAR_Cookbook/search-nisar-gcov-earthaccess/
               title: "Download, and Stream NISAR GCOV Data with earthaccess"
             - url: https://nisar-docs.asf.alaska.edu/access-overview/
               title: "NISAR Data User Guide: Accessing NISAR Data"
+            - url: https://assets.science.nasa.gov/content/dam/science/missions/nisar/nisar-jpl/pdf/NISAR_FINAL_9-6-19.pdf
+              title: "NASA-ISRO SAR (NISAR) Mission Science Users’ Handbook"
         - title: NISAR GCOV
           children:
             - url: https://docs.google.com/presentation/d/1STez6lT35V7mZsD_qOUgmwS1cirq1B3O4wey-xML8hI/edit?slide=id.h65be4d7cb1ce3273_3_10#slide=id.h65be4d7cb1ce3273_3_10
               title: Intro to NISAR Slides
             - file: GCOV_intro.md
-            - file: external/ASFOpenSARlab/NISAR_Cookbook/notebooks/NISAR_GCOV_Time_Series_Example.ipynb
+            - file: notebooks/NISAR_GCOV_Time_Series_Example.ipynb
         - title: NISAR InSAR
           children:
             - url: https://docs.google.com/presentation/d/1dZWt5TstKT0G74j-jNNrSGrrIuCxTvXS51kEjmJ0Lk8/edit?usp=sharing
@@ -53,6 +55,8 @@ project:
           title: NISAR Science Team Level-3 ATBDs
         - url: https://ngf.earthscope.org/events/2026-technical-course-insar-processing-and-analysis-isce
           title: 2026 Earthscope ISCE+ Technical Short Course
+        - url: https://assets.science.nasa.gov/content/dam/science/missions/nisar/nisar-jpl/pdf/NISAR_FINAL_9-6-19.pdf
+          title: NASA-ISRO SAR (NISAR) Mission Science Users’ Handbook
         
         
         - file: notebooks/how-to-cite.md
