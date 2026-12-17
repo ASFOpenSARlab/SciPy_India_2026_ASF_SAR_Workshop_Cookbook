@@ -40,8 +40,8 @@ A 4.75-hour-long beginner workshop in two sessions. Each session is roughly 40% 
 | 1:05-1:55  | 1.3 Notebook: Sentinel-1 (TBD)                                 | Hands-on   | Shubham Sharma   | 50 min   |
 | 1:55-2:10  | 1.4 Recap, quiz, Q&A                                           | Discussion | Shubham Sharma   | 15 min   |
 | 2:10-2:30  | Break                                                          |            |                  | 20 min   |
-| 2:30-      | 2.1 NISAR mission and product overviews                        | Talk       | Julia White      |          |
-|     - 3:30 | 2.2 Notebook: NISAR GCOV backscatter time series               | Hands-on   | Julia White      |          |
+| 2:30-3:00  | 2.1 NISAR mission and product overviews                        | Talk       | Julia White      |          |
+| 3:00-3:30  | 2.2 Notebook: NISAR GCOV backscatter time series               | Hands-on   | Julia White      |          |
 | 3:30-3:40  | 2.3 Introduction to SBAS time series and NISAR GUNW            | Talk       | Alex Lewandowski | 10 min   |
 | 3:40-4:05  | 2.4 Notebook: Process custom GUNW-like data products with ISCE3| Hands-on   | Alex Lewandowski | 25 min   | 
 | 4:05-4:30  | 2.5 Notebook: MintPy InSAR time series with GUNW data          | Hands-on   | Alex Lewandowski | 25 min   | 

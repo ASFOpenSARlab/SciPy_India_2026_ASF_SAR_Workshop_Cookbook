@@ -1,0 +1,185 @@
+MintPy version 1.6.4, date 2026-07-25
+--RUN-at-2026-12-17 16:38:47.610530--
+Current directory: /home/jovyan/SciPy_India_2026_ASF_SAR_Workshop_Cookbook/notebooks
+Run routine processing with smallbaselineApp.py on steps: ['load_data']
+Remaining steps: ['modify_network', 'reference_point', 'quick_overview', 'correct_unwrap_error', 'invert_network', 'correct_LOD', 'correct_SET', 'correct_ionosphere', 'correct_troposphere', 'deramp', 'correct_topography', 'residual_RMS', 'reference_date', 'velocity', 'geocode', 'google_earth', 'hdfeos5']
+--------------------------------------------------
+Project name: mexico_city
+Go to work directory: /home/jovyan/Mexico_City_GUNWs/MintPy
+copy default template file /home/jovyan/SciPy_India_2026_ASF_SAR_Workshop_Cookbook/.pixi/envs/default/lib/python3.13/site-packages/mintpy/defaults/smallbaselineApp.cfg to work directory
+read custom template file: /home/jovyan/Mexico_City_GUNWs/MintPy/mexico_city.txt
+update default template based on input custom template
+    mintpy.compute.cluster: auto --> local
+    mintpy.compute.numWorker: auto --> 4
+    mintpy.load.processor: auto --> nisar
+    mintpy.load.frequency: auto --> A
+    mintpy.load.unwFile: auto --> /home/jovyan/Mexico_City_GUNWs/NISAR*.h5
+    mintpy.load.demFile: auto --> /home/jovyan/Mexico_City_GUNWs/DEM_nisar.tif
+    mintpy.network.minCoherence: auto --> 0.5
+    mintpy.ionosphericDelay.method: auto --> split_spectrum
+    mintpy.troposphericDelay.method: auto --> opera
+    mintpy.reference.date: auto --> no
+copy mexico_city.txt      to inputs   directory for backup.
+copy smallbaselineApp.cfg to inputs   directory for backup.
+copy mexico_city.txt      to pic      directory for backup.
+copy smallbaselineApp.cfg to pic      directory for backup.
+read default template file: /home/jovyan/Mexico_City_GUNWs/MintPy/smallbaselineApp.cfg
+
+
+******************** step - load_data ********************
+
+load_data.py --template /home/jovyan/Mexico_City_GUNWs/MintPy/smallbaselineApp.cfg /home/jovyan/Mexico_City_GUNWs/MintPy/mexico_city.txt --project mexico_city
+processor : nisar
+SAR platform/sensor : unknown from project name "mexico_city"
+--------------------------------------------------
+prepare metadata files for nisar products
+prep_nisar.py -i "/home/jovyan/Mexico_City_GUNWs/NISAR*.h5" -d /home/jovyan/Mexico_City_GUNWs/DEM_nisar.tif --frequency A
+update mode: True
+Found 31 unwrapped files
+Using NISAR frequencyA
+Common valid land pixels from all NISAR masks: 127115 / 128128
+--------------------------------------------------
+preparing geometry file: ./inputs/geometryGeo.h5
+--------------------------------------------------
+create HDF5 file: ./inputs/geometryGeo.h5 with w mode
+create dataset  : height             of <class 'numpy.float32'>   in size of (224, 572)           with compression = None
+create dataset  : incidenceAngle     of <class 'numpy.float32'>   in size of (224, 572)           with compression = None
+create dataset  : slantRangeDistance of <class 'numpy.float32'>   in size of (224, 572)           with compression = None
+create dataset  : azimuthAngle       of <class 'numpy.float32'>   in size of (224, 572)           with compression = None
+create dataset  : waterMask          of <class 'numpy.bool'>      in size of (224, 572)           with compression = None
+close  HDF5 file: ./inputs/geometryGeo.h5
+--------------------------------------------------
+preparing water mask file: ./waterMask.h5
+--------------------------------------------------
+create HDF5 file: ./waterMask.h5 with w mode
+create dataset  : waterMask of <class 'numpy.bool'>      in size of (224, 572)           with compression = None
+close  HDF5 file: ./waterMask.h5
+--------------------------------------------------
+preparing ifgram stack file: ./inputs/ifgramStack.h5
+number of inputs/unwrapped interferograms: 31
+--------------------------------------------------
+create HDF5 file: ./inputs/ifgramStack.h5 with w mode
+create dataset  : date             of |S8                       in size of (31, 2)              with compression = None
+create dataset  : bperp            of <class 'numpy.float32'>   in size of (31,)                with compression = None
+create dataset  : dropIfgram       of <class 'numpy.bool'>      in size of (31,)                with compression = None
+create dataset  : unwrapPhase      of <class 'numpy.float32'>   in size of (31, 224, 572)       with compression = None
+create dataset  : coherence        of <class 'numpy.float32'>   in size of (31, 224, 572)       with compression = None
+create dataset  : connectComponent of <class 'numpy.float32'>   in size of (31, 224, 572)       with compression = lzf
+close  HDF5 file: ./inputs/ifgramStack.h5
+writing data to HDF5 file ./inputs/ifgramStack.h5 with a mode ...
+[==================================================] 20261207_20261207    0s /     0s
+finished writing to HDF5 file: ./inputs/ifgramStack.h5
+--------------------------------------------------
+preparing ion stack file: ./inputs/ionStack.h5
+number of inputs/unwrapped interferograms: 31
+--------------------------------------------------
+create HDF5 file: ./inputs/ionStack.h5 with w mode
+create dataset  : date             of |S8                       in size of (31, 2)              with compression = None
+create dataset  : bperp            of <class 'numpy.float32'>   in size of (31,)                with compression = None
+create dataset  : dropIfgram       of <class 'numpy.bool'>      in size of (31,)                with compression = None
+create dataset  : unwrapPhase      of <class 'numpy.float32'>   in size of (31, 224, 572)       with compression = None
+create dataset  : coherence        of <class 'numpy.float32'>   in size of (31, 224, 572)       with compression = None
+create dataset  : connectComponent of <class 'numpy.float32'>   in size of (31, 224, 572)       with compression = lzf
+close  HDF5 file: ./inputs/ionStack.h5
+writing data to HDF5 file ./inputs/ionStack.h5 with a mode ...
+[==================================================] 20261207_20261207    0s /     0s
+finished writing to HDF5 file: ./inputs/ionStack.h5
+--------------------------------------------------
+preparing tropo stack file: ./inputs/tropoStack.h5
+number of inputs/unwrapped interferograms: 31
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_024_113_D_79_025_DHDH_HH_20260704T011332_20260704T011406_20260716T011331_20260716T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_024_113_D_79_025_DHDH_HH_20260704T011332_20260704T011406_20260716T011331_20260716T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_024_113_D_79_028_DHDH_HH_20260704T011332_20260704T011406_20260821T011329_20260821T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_024_113_D_79_028_DHDH_HH_20260704T011332_20260704T011406_20260821T011329_20260821T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_024_113_D_79_029_DHDH_HH_20260704T011332_20260704T011406_20260902T011329_20260902T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_024_113_D_79_029_DHDH_HH_20260704T011332_20260704T011406_20260902T011329_20260902T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_025_113_D_79_028_DHDH_HH_20260716T011331_20260716T011405_20260821T011329_20260821T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_025_113_D_79_028_DHDH_HH_20260716T011331_20260716T011405_20260821T011329_20260821T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_025_113_D_79_029_DHDH_HH_20260716T011331_20260716T011405_20260902T011329_20260902T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_025_113_D_79_029_DHDH_HH_20260716T011331_20260716T011405_20260902T011329_20260902T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_025_113_D_79_030_DHDH_HH_20260716T011331_20260716T011405_20260914T011329_20260914T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_025_113_D_79_030_DHDH_HH_20260716T011331_20260716T011405_20260914T011329_20260914T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_028_113_D_79_029_DHDH_HH_20260821T011329_20260821T011403_20260902T011329_20260902T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_028_113_D_79_029_DHDH_HH_20260821T011329_20260821T011403_20260902T011329_20260902T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_028_113_D_79_030_DHDH_HH_20260821T011329_20260821T011403_20260914T011329_20260914T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_028_113_D_79_030_DHDH_HH_20260821T011329_20260821T011403_20260914T011329_20260914T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_028_113_D_79_031_DHDH_HH_20260821T011329_20260821T011403_20260926T011329_20260926T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_028_113_D_79_031_DHDH_HH_20260821T011329_20260821T011403_20260926T011329_20260926T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_029_113_D_79_030_DHDH_HH_20260902T011329_20260902T011403_20260914T011329_20260914T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_029_113_D_79_030_DHDH_HH_20260902T011329_20260902T011403_20260914T011329_20260914T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_029_113_D_79_031_DHDH_HH_20260902T011329_20260902T011403_20260926T011329_20260926T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_029_113_D_79_031_DHDH_HH_20260902T011329_20260902T011403_20260926T011329_20260926T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_029_113_D_79_032_DHDH_HH_20260902T011329_20260902T011403_20261008T011329_20261008T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_029_113_D_79_032_DHDH_HH_20260902T011329_20260902T011403_20261008T011329_20261008T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_030_113_D_79_031_DHDH_HH_20260914T011329_20260914T011403_20260926T011329_20260926T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_030_113_D_79_031_DHDH_HH_20260914T011329_20260914T011403_20260926T011329_20260926T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_030_113_D_79_032_DHDH_HH_20260914T011329_20260914T011403_20261008T011329_20261008T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_030_113_D_79_032_DHDH_HH_20260914T011329_20260914T011403_20261008T011329_20261008T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_030_113_D_79_033_DHDH_HH_20260914T011329_20260914T011403_20261020T011329_20261020T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_030_113_D_79_033_DHDH_HH_20260914T011329_20260914T011403_20261020T011329_20261020T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_031_113_D_79_032_DHDH_HH_20260926T011329_20260926T011403_20261008T011329_20261008T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_031_113_D_79_032_DHDH_HH_20260926T011329_20260926T011403_20261008T011329_20261008T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_031_113_D_79_033_DHDH_HH_20260926T011329_20260926T011403_20261020T011329_20261020T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_031_113_D_79_033_DHDH_HH_20260926T011329_20260926T011403_20261020T011329_20261020T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_031_113_D_79_034_DHDH_HH_20260926T011329_20260926T011403_20261101T011329_20261101T011404.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_031_113_D_79_034_DHDH_HH_20260926T011329_20260926T011403_20261101T011329_20261101T011404.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_032_113_D_79_033_DHDH_HH_20261008T011329_20261008T011403_20261020T011329_20261020T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_032_113_D_79_033_DHDH_HH_20261008T011329_20261008T011403_20261020T011329_20261020T011403.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_032_113_D_79_034_DHDH_HH_20261008T011329_20261008T011403_20261101T011329_20261101T011404.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_032_113_D_79_034_DHDH_HH_20261008T011329_20261008T011403_20261101T011329_20261101T011404.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_032_113_D_79_035_DHDH_HH_20261008T011329_20261008T011403_20261113T011330_20261113T011404.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_032_113_D_79_035_DHDH_HH_20261008T011329_20261008T011403_20261113T011330_20261113T011404.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_033_113_D_79_034_DHDH_HH_20261020T011329_20261020T011403_20261101T011329_20261101T011404.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_033_113_D_79_034_DHDH_HH_20261020T011329_20261020T011403_20261101T011329_20261101T011404.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_033_113_D_79_035_DHDH_HH_20261020T011329_20261020T011403_20261113T011330_20261113T011404.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_033_113_D_79_035_DHDH_HH_20261020T011329_20261020T011403_20261113T011330_20261113T011404.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_033_113_D_79_036_DHDH_HH_20261020T011329_20261020T011403_20261125T011330_20261125T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_033_113_D_79_036_DHDH_HH_20261020T011329_20261020T011403_20261125T011330_20261125T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_034_113_D_79_035_DHDH_HH_20261101T011329_20261101T011404_20261113T011330_20261113T011404.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_034_113_D_79_035_DHDH_HH_20261101T011329_20261101T011404_20261113T011330_20261113T011404.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_034_113_D_79_036_DHDH_HH_20261101T011329_20261101T011404_20261125T011330_20261125T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_034_113_D_79_036_DHDH_HH_20261101T011329_20261101T011404_20261125T011330_20261125T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_034_113_D_79_037_DHDH_HH_20261101T011329_20261101T011404_20261207T011331_20261207T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_034_113_D_79_037_DHDH_HH_20261101T011329_20261101T011404_20261207T011331_20261207T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_035_113_D_79_036_DHDH_HH_20261113T011330_20261113T011404_20261125T011330_20261125T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_035_113_D_79_036_DHDH_HH_20261113T011330_20261113T011404_20261125T011330_20261125T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_035_113_D_79_037_DHDH_HH_20261113T011330_20261113T011404_20261207T011331_20261207T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_035_113_D_79_037_DHDH_HH_20261113T011330_20261113T011404_20261207T011331_20261207T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_036_113_D_79_037_DHDH_HH_20261125T011330_20261125T011405_20261207T011331_20261207T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_036_113_D_79_037_DHDH_HH_20261125T011330_20261125T011405_20261207T011331_20261207T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/wetTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_037_113_D_79_037_DHDH_HH_20261207T011331_20261207T011405_20261207T011331_20261207T011405.h5
+WARNING: skipping tropo stack because required NISAR tropo layer is missing: science/LSAR/GUNW/metadata/radarGrid/hydrostaticTroposphericPhaseScreen in /home/jovyan/Mexico_City_GUNWs/NISAR_L2_CUSTOM_GUNW_037_113_D_79_037_DHDH_HH_20261207T011331_20261207T011405_20261207T011331_20261207T011405.h5
+--------------------------------------------------
+preparing set stack file: ./inputs/setStack.h5
+number of inputs/unwrapped interferograms: 31
+--------------------------------------------------
+create HDF5 file: ./inputs/setStack.h5 with w mode
+create dataset  : date             of |S8                       in size of (31, 2)              with compression = None
+create dataset  : bperp            of <class 'numpy.float32'>   in size of (31,)                with compression = None
+create dataset  : dropIfgram       of <class 'numpy.bool'>      in size of (31,)                with compression = None
+create dataset  : unwrapPhase      of <class 'numpy.float32'>   in size of (31, 224, 572)       with compression = None
+create dataset  : coherence        of <class 'numpy.float32'>   in size of (31, 224, 572)       with compression = None
+create dataset  : connectComponent of <class 'numpy.float32'>   in size of (31, 224, 572)       with compression = lzf
+close  HDF5 file: ./inputs/setStack.h5
+writing data to HDF5 file ./inputs/setStack.h5 with a mode ...
+[==================================================] 20261207_20261207    1s /     0s
+finished writing to HDF5 file: ./inputs/setStack.h5
+Done.
+No lookup table (longitude or rangeCoord) found in files.
+Input data seems to be geocoded. Lookup file not needed.
+Loaded dataset are processed by InSAR software: mintpy
+Loaded dataset are in GEO coordinates
+Interferogram Stack: /home/jovyan/Mexico_City_GUNWs/MintPy/inputs/ifgramStack.h5
+Ionosphere    Stack: /home/jovyan/Mexico_City_GUNWs/MintPy/inputs/ionStack.h5
+Geometry      File : /home/jovyan/Mexico_City_GUNWs/MintPy/inputs/geometryGeo.h5
+Lookup Table  File : None
+--------------------------------------------------
+updating metadata based on custom template file mexico_city.txt for file: ifgramStack.h5
+updating metadata based on custom template file mexico_city.txt for file: ionStack.h5
+Go back to directory: /home/jovyan/SciPy_India_2026_ASF_SAR_Workshop_Cookbook/notebooks
+
+################################################
+   Normal end of smallbaselineApp processing!
+################################################
+Time used: 00 mins 2.9 secs
+
