@@ -33,6 +33,7 @@ project:
         - title: NISAR InSAR
           children:
             - file: notebooks/subset_GUNW_ISCE3.ipynb
+            - file: notebooks/NISAR_MintPy_example.ipynb
     - title: Resources
       children:
         - url: https://nisar-docs.asf.alaska.edu/
