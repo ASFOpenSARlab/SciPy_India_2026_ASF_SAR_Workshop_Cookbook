@@ -16,7 +16,12 @@ project:
         - file: notebooks/set_up_Earthdata_Login.md
     - title: "Session I: Intro to SAR and Sentinel-1"
       children:
-      - file: notebooks/1.1_SAR_fundamentals.md       
+      - file: notebooks/Session_1_Intro_to_Microwave_RS.ipynb
+      - file: notebooks/Session_1_Speckle_Filtering.ipynb
+      - file: notebooks/Session_2_2.Ship_Detection.ipynb
+      - file: notebooks/Session_2_1_Calibration_Introduction.ipynb
+      - file: notebooks/Session_2_3_DualPol_FeatureAnalysis_FalseColour.ipynb
+      - file: notebooks/Session_2_4_Flood_mapping.ipynb
     - title: "Session II: Intro to NISAR"
       children:
         - title: NISAR Data Access
@@ -28,10 +33,14 @@ project:
               title: "NISAR Data User Guide: Accessing NISAR Data"
         - title: NISAR GCOV
           children:
+            - url: https://docs.google.com/presentation/d/1STez6lT35V7mZsD_qOUgmwS1cirq1B3O4wey-xML8hI/edit?slide=id.h65be4d7cb1ce3273_3_10#slide=id.h65be4d7cb1ce3273_3_10
+              title: Intro to NISAR Slides
             - file: GCOV_intro.md
             - file: external/ASFOpenSARlab/NISAR_Cookbook/notebooks/NISAR_GCOV_Time_Series_Example.ipynb
         - title: NISAR InSAR
           children:
+            - url: https://docs.google.com/presentation/d/1dZWt5TstKT0G74j-jNNrSGrrIuCxTvXS51kEjmJ0Lk8/edit?usp=sharing
+              title: InSAR Slides
             - file: notebooks/subset_GUNW_ISCE3.ipynb
             - file: notebooks/NISAR_MintPy_example.ipynb
     - title: Resources
