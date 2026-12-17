@@ -26,6 +26,9 @@
     <loc>http://pre.render/subset-gunw-isce3</loc>
   </url>
   <url>
+    <loc>http://pre.render/nisar-mintpy-example</loc>
+  </url>
+  <url>
     <loc>http://pre.render/how-to-cite</loc>
   </url>
 </urlset>
