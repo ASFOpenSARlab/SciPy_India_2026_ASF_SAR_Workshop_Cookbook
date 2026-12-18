@@ -91,6 +91,15 @@ Set Up the Software Environment to Run the Notebooks
 
 <hr>
 
+### Step 3. Download the pre-staged datasets for Session 1
+
+Open a terminal in OpenSARLab and run the following command:
+
+```
+gdown https://drive.google.com/drive/folders/18I5p4Mp4yt7UOtgQ9w7Jh9a9nW8swHR5?usp=sharing
+```
+
+
 ## Running on Your Own Machine
 
 If you are interested in running this material locally on your computer, complete the following steps:
@@ -124,8 +133,6 @@ Explore the notebooks as a non-executable resource, useful for copying and pasti
 #### Option 2: Clone the cookbook repo and run the notebooks in Jupyter Lab
 
 The steps for cloning the cookbook and setting up the software environment are described above, in previous sections.
-
-This cookbook imports notebooks and related files from other repositories. They are stored in the `external` directory of this repository. The notebooks are spread among various sub-directories of `external`. 
 
 **In JupyterLab, it is easiest to navigate the cookbook with its table of contents**
 
