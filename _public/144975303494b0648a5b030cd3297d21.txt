@@ -1,5 +1,5 @@
 MintPy version 1.6.4, date 2026-07-25
---RUN-at-2026-12-18 18:19:07.283899--
+--RUN-at-2026-12-18 18:58:51.197958--
 Current directory: /home/jovyan/SciPy_India_2026_ASF_SAR_Workshop_Cookbook/notebooks
 Run routine processing with smallbaselineApp.py on steps: ['load_data']
 Remaining steps: ['modify_network', 'reference_point', 'quick_overview', 'correct_unwrap_error', 'invert_network', 'correct_LOD', 'correct_SET', 'correct_ionosphere', 'correct_troposphere', 'deramp', 'correct_topography', 'residual_RMS', 'reference_date', 'velocity', 'geocode', 'google_earth', 'hdfeos5']
@@ -178,5 +178,5 @@ Go back to directory: /home/jovyan/SciPy_India_2026_ASF_SAR_Workshop_Cookbook/no
 ################################################
    Normal end of smallbaselineApp processing!
 ################################################
-Time used: 00 mins 3.1 secs
+Time used: 00 mins 2.5 secs
 
