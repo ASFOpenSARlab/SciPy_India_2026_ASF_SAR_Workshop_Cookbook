@@ -1,36 +1,24 @@
 MintPy version 1.6.4, date 2026-07-25
---RUN-at-2026-12-17 16:38:47.610530--
+--RUN-at-2026-12-18 02:22:06.090476--
 Current directory: /home/jovyan/SciPy_India_2026_ASF_SAR_Workshop_Cookbook/notebooks
 Run routine processing with smallbaselineApp.py on steps: ['load_data']
 Remaining steps: ['modify_network', 'reference_point', 'quick_overview', 'correct_unwrap_error', 'invert_network', 'correct_LOD', 'correct_SET', 'correct_ionosphere', 'correct_troposphere', 'deramp', 'correct_topography', 'residual_RMS', 'reference_date', 'velocity', 'geocode', 'google_earth', 'hdfeos5']
 --------------------------------------------------
-Project name: mexico_city
+Project name: Mexico_City
 Go to work directory: /home/jovyan/Mexico_City_GUNWs/MintPy
-copy default template file /home/jovyan/SciPy_India_2026_ASF_SAR_Workshop_Cookbook/.pixi/envs/default/lib/python3.13/site-packages/mintpy/defaults/smallbaselineApp.cfg to work directory
-read custom template file: /home/jovyan/Mexico_City_GUNWs/MintPy/mexico_city.txt
+read custom template file: /home/jovyan/Mexico_City_GUNWs/MintPy/Mexico_City.txt
 update default template based on input custom template
-    mintpy.compute.cluster: auto --> local
-    mintpy.compute.numWorker: auto --> 4
-    mintpy.load.processor: auto --> nisar
-    mintpy.load.frequency: auto --> A
-    mintpy.load.unwFile: auto --> /home/jovyan/Mexico_City_GUNWs/NISAR*.h5
-    mintpy.load.demFile: auto --> /home/jovyan/Mexico_City_GUNWs/DEM_nisar.tif
-    mintpy.network.minCoherence: auto --> 0.5
-    mintpy.ionosphericDelay.method: auto --> split_spectrum
-    mintpy.troposphericDelay.method: auto --> opera
-    mintpy.reference.date: auto --> no
-copy mexico_city.txt      to inputs   directory for backup.
-copy smallbaselineApp.cfg to inputs   directory for backup.
-copy mexico_city.txt      to pic      directory for backup.
-copy smallbaselineApp.cfg to pic      directory for backup.
+No new option value found, skip updating /home/jovyan/Mexico_City_GUNWs/MintPy/smallbaselineApp.cfg
+copy Mexico_City.txt      to inputs   directory for backup.
+copy Mexico_City.txt      to pic      directory for backup.
 read default template file: /home/jovyan/Mexico_City_GUNWs/MintPy/smallbaselineApp.cfg
 
 
 ******************** step - load_data ********************
 
-load_data.py --template /home/jovyan/Mexico_City_GUNWs/MintPy/smallbaselineApp.cfg /home/jovyan/Mexico_City_GUNWs/MintPy/mexico_city.txt --project mexico_city
+load_data.py --template /home/jovyan/Mexico_City_GUNWs/MintPy/smallbaselineApp.cfg /home/jovyan/Mexico_City_GUNWs/MintPy/Mexico_City.txt --project Mexico_City
 processor : nisar
-SAR platform/sensor : unknown from project name "mexico_city"
+SAR platform/sensor : unknown from project name "Mexico_City"
 --------------------------------------------------
 prepare metadata files for nisar products
 prep_nisar.py -i "/home/jovyan/Mexico_City_GUNWs/NISAR*.h5" -d /home/jovyan/Mexico_City_GUNWs/DEM_nisar.tif --frequency A
@@ -174,12 +162,12 @@ Ionosphere    Stack: /home/jovyan/Mexico_City_GUNWs/MintPy/inputs/ionStack.h5
 Geometry      File : /home/jovyan/Mexico_City_GUNWs/MintPy/inputs/geometryGeo.h5
 Lookup Table  File : None
 --------------------------------------------------
-updating metadata based on custom template file mexico_city.txt for file: ifgramStack.h5
-updating metadata based on custom template file mexico_city.txt for file: ionStack.h5
+updating metadata based on custom template file Mexico_City.txt for file: ifgramStack.h5
+updating metadata based on custom template file Mexico_City.txt for file: ionStack.h5
 Go back to directory: /home/jovyan/SciPy_India_2026_ASF_SAR_Workshop_Cookbook/notebooks
 
 ################################################
    Normal end of smallbaselineApp processing!
 ################################################
-Time used: 00 mins 2.9 secs
+Time used: 00 mins 4.3 secs
 
